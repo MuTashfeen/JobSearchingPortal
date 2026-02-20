@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    /* @apply bg-gray-50 dark:bg-dark-bg text-gray-900 dark:text-dark-text; */
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  }
+}
+/* Add this for the login page title animation */
+@keyframes fadeInGrow {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-grow {
+  animation: fadeInGrow 1s ease-in-out;
+}
+/* Keyframes for the hero text animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes background-pan {
+  0% { background-position: 0% center; }
+  100% { background-position: -200% center; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-background-pan {
+  animation: background-pan 3s linear infinite;
+}
+
+/* Keyframes for sections animating on scroll */
+@keyframes slide-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-in-up {
+    animation: slide-in-up 1s ease-out forwards;
+    animation-timeline: view(); /* This makes the animation trigger on scroll */
+    animation-range-start: entry 10%;
+    animation-range-end: cover 40%;
+}
